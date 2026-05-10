@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="mobius1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF3366" />
+      <stop offset="100%" stop-color="#FF9933" />
+    </linearGradient>
+    <linearGradient id="mobius2" x1="100%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#33CCFF" />
+      <stop offset="100%" stop-color="#3366FF" />
+    </linearGradient>
+    <filter id="neonGlow">
+      <feGaussianBlur stdDeviation="4" result="blur1" />
+      <feGaussianBlur stdDeviation="8" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="200" height="200" rx="40" fill="#050510" />
+
+  <g transform="translate(100, 100)">
+    <!-- Back Loop -->
+    <path d="M 40 -40 C 80 -80, 120 0, 40 40 C 0 80, -40 40, -40 0" fill="none" stroke="url(#mobius2)" stroke-width="12" stroke-linecap="round" opacity="0.6" filter="url(#neonGlow)"/>
+    
+    <!-- Front Loop Intersecting -->
+    <path d="M -40 40 C -80 80, -120 0, -40 -40 C 0 -80, 40 -40, 40 0" fill="none" stroke="url(#mobius1)" stroke-width="12" stroke-linecap="round" filter="url(#neonGlow)"/>
+    
+    <!-- Ribbon Inner detailing -->
+    <path d="M -40 40 C -80 80, -120 0, -40 -40 C 0 -80, 40 -40, 40 0" fill="none" stroke="#FFF" stroke-width="2" stroke-dasharray="4,6" opacity="0.5"/>
+    <path d="M 40 -40 C 80 -80, 120 0, 40 40 C 0 80, -40 40, -40 0" fill="none" stroke="#FFF" stroke-width="2" stroke-dasharray="4,6" opacity="0.3"/>
+
+    <!-- Data Nodes -->
+    <circle cx="-40" cy="-40" r="8" fill="#FFF" filter="url(#neonGlow)"/>
+    <circle cx="-40" cy="-40" r="4" fill="#FF3366" />
+    
+    <circle cx="40" cy="40" r="8" fill="#FFF" filter="url(#neonGlow)"/>
+    <circle cx="40" cy="40" r="4" fill="#FF9933" />
+    
+    <circle cx="65" cy="-20" r="6" fill="#FFF" filter="url(#neonGlow)"/>
+    <circle cx="65" cy="-20" r="3" fill="#3366FF" />
+    
+    <circle cx="-65" cy="20" r="6" fill="#FFF" filter="url(#neonGlow)"/>
+    <circle cx="-65" cy="20" r="3" fill="#33CCFF" />
+
+    <circle cx="0" cy="0" r="10" fill="#FFF" filter="url(#neonGlow)"/>
+    <circle cx="0" cy="0" r="5" fill="#33CCFF" />
+    
+    <!-- Center connection rings -->
+    <circle cx="0" cy="0" r="20" fill="none" stroke="url(#mobius2)" stroke-width="1" opacity="0.8"/>
+    <circle cx="0" cy="0" r="30" fill="none" stroke="url(#mobius1)" stroke-width="1" stroke-dasharray="2,4" opacity="0.8"/>
+  </g>
+</svg>

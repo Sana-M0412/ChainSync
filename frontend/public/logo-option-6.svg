@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="hexBg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </radialGradient>
+    <linearGradient id="neonCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F2FE" />
+      <stop offset="100%" stop-color="#4FACFE" />
+    </linearGradient>
+    <linearGradient id="neonPurple" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B224EF" />
+      <stop offset="100%" stop-color="#7579FF" />
+    </linearGradient>
+    <filter id="bloom" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="200" height="200" rx="45" fill="url(#hexBg)" />
+  
+  <g transform="translate(100, 100)">
+    <!-- Rotating Background Tech Rings -->
+    <circle cx="0" cy="0" r="65" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="2 6" />
+    <circle cx="0" cy="0" r="75" fill="none" stroke="#1E293B" stroke-width="4" stroke-dasharray="20 10 5 10" />
+
+    <!-- 3D Hexagon Frame Base -->
+    <polygon points="0,-50 43,-25 43,25 0,50 -43,25 -43,-25" fill="none" stroke="#1E293B" stroke-width="10" stroke-linejoin="round" />
+    
+    <!-- Overlapping Neon Paths -->
+    <path d="M 0,-50 L 43,-25 L 43,25" fill="none" stroke="url(#neonCyan)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#bloom)" />
+    <path d="M 43,25 L 0,50 L -43,25" fill="none" stroke="url(#neonPurple)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#bloom)" />
+    <path d="M -43,25 L -43,-25 L 0,-50" fill="none" stroke="url(#neonCyan)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#bloom)" />
+
+    <!-- Inner Core Graphic -->
+    <polygon points="0,-20 17,-10 17,10 0,20 -17,10 -17,-10" fill="url(#neonPurple)" filter="url(#bloom)" opacity="0.8" />
+    <polygon points="0,-10 8,-5 8,5 0,10 -8,5 -8,-5" fill="#FFF" filter="url(#bloom)" />
+    
+    <!-- Central Grid Lines radiating outward -->
+    <line x1="0" y1="0" x2="0" y2="-50" stroke="#FFF" stroke-width="2" opacity="0.3" />
+    <line x1="0" y1="0" x2="43" y2="25" stroke="#FFF" stroke-width="2" opacity="0.3" />
+    <line x1="0" y1="0" x2="-43" y2="25" stroke="#FFF" stroke-width="2" opacity="0.3" />
+    
+    <!-- Active Data Pulse Dots -->
+    <circle cx="0" cy="-35" r="4" fill="#00F2FE" filter="url(#bloom)" />
+    <circle cx="21" cy="12" r="4" fill="#B224EF" filter="url(#bloom)" />
+    <circle cx="-21" cy="12" r="4" fill="#00F2FE" filter="url(#bloom)" />
+  </g>
+</svg>
