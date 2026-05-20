@@ -9,8 +9,8 @@ export const blockchainService = {
     
     const productID = productData.productID || productData.sku || 'SKU-' + Date.now();
     const productName = productData.productName;
-    const manufacturer = userMeta?.username || userData?.user?.email || 'Local Developer';
-    const owner = manufacturer;
+    const manufacturer = productData.manufacturer || userMeta?.username || userData?.user?.email || 'Local Developer';
+    const owner = productData.owner || manufacturer;
     const location = productData.location || 'Factory';
     const status = 'Produced';
 
@@ -29,7 +29,8 @@ export const blockchainService = {
       if (result?.txId) ledgerTxId = result.txId;
     } catch (err: any) {
       console.error('[Fabric] Ledger unsynced during creation', err);
-      throw new Error(`Blockchain failure: ${err.message}`);
+      const backendError = err.response?.data?.error || err.message || String(err);
+      throw new Error(`Blockchain failure: ${backendError}`);
     }
 
     // 2. Persist to Dashboard DB (Supabase)
@@ -273,22 +274,22 @@ export const blockchainService = {
       const ledgerHistory = await fabricService.queryLedger('GetProductHistory', [productId]);
       if (ledgerHistory && Array.isArray(ledgerHistory)) {
         return ledgerHistory.map((tx: any) => ({
-          id: tx.TxId || tx.txId || Math.random().toString(36).substring(7),
+          id: tx.transactionId || tx.TxId || tx.txId || Math.random().toString(36).substring(7),
           productId: productId,
-          type: tx.Value?.Status ? 'STATUS_UPDATE' : 'TRANSACTION',
+          type: (tx.value?.status || tx.value?.Status || tx.Value?.Status) ? 'STATUS_UPDATE' : 'TRANSACTION',
           from: 'N/A',
-          to: tx.Value?.Owner || 'N/A',
-          location: tx.Value?.Location || 'N/A',
-          timestamp: tx.Timestamp || tx.timestamp,
-          hash: tx.TxId || tx.txId,
+          to: tx.value?.owner || tx.value?.Owner || tx.Value?.Owner || 'N/A',
+          location: tx.value?.Location || tx.value?.location || tx.Value?.Location || 'N/A',
+          timestamp: (tx.timestamp && tx.timestamp.seconds) ? new Date((tx.timestamp.seconds.low !== undefined ? tx.timestamp.seconds.low : tx.timestamp.seconds) * 1000).toISOString() : (tx.value?.timestamp || tx.Value?.timestamp || tx.timestamp || new Date().toISOString()),
+          hash: tx.transactionId || tx.txId || tx.TxId,
           value: {
             productID: productId,
-            status: tx.Value?.Status || 'Update',
-            productName: tx.Value?.Name || '',
-            manufacturer: tx.Value?.Manufacturer || '',
-            owner: tx.Value?.Owner || '',
-            location: tx.Value?.Location || '',
-            timestamp: tx.Timestamp || tx.timestamp
+            status: tx.value?.status || tx.value?.Status || tx.Value?.Status || 'Update',
+            productName: tx.value?.productName || tx.value?.Name || tx.Value?.Name || '',
+            manufacturer: tx.value?.manufacturer || tx.value?.Manufacturer || tx.Value?.Manufacturer || '',
+            owner: tx.value?.owner || tx.value?.Owner || tx.Value?.Owner || '',
+            location: tx.value?.location || tx.value?.Location || tx.Value?.Location || '',
+            timestamp: (tx.timestamp && tx.timestamp.seconds) ? new Date((tx.timestamp.seconds.low !== undefined ? tx.timestamp.seconds.low : tx.timestamp.seconds) * 1000).toISOString() : (tx.value?.timestamp || tx.Value?.timestamp || tx.timestamp || new Date().toISOString())
           }
         }));
       }

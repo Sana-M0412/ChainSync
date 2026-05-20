@@ -18,6 +18,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // Helper to get mock user
+    const getStoredMockUser = () => {
+      const str = localStorage.getItem('mockUser');
+      if (str) {
+        try {
+          const parsed = JSON.parse(str);
+          // Only use mock user if they explicitly logged in previously
+          // We can use a session flag or just trust the existence in localStorage
+          return parsed;
+        } catch (e) {}
+      }
+      return null;
+    };
+
     // Check active sessions and sets the user
     const checkUser = async () => {
       const { data: { session } } = await supabase.auth.getSession();
@@ -29,13 +43,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           role: session.user.user_metadata?.role || 'RETAILER',
           email: session.user.email || '',
         });
+      } else {
+        const mockUser = getStoredMockUser();
+        if (mockUser && localStorage.getItem('mockSessionActive') === 'true') {
+          setUser(mockUser);
+        }
       }
       setLoading(false);
     };
 
     checkUser();
 
-    // Listen for changes on auth state (sign in, sign out, etc.)
+    // Listen for changes on auth state
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, session) => {
       if (session?.user) {
         setUser({
@@ -45,7 +64,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           email: session.user.email || '',
         });
       } else {
-        setUser(null);
+        const mockUser = getStoredMockUser();
+        if (!mockUser || localStorage.getItem('mockSessionActive') !== 'true') {
+          setUser(null);
+        }
       }
       setLoading(false);
     });
@@ -59,7 +81,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       password,
     });
 
-    if (error) throw error;
+    if (error) {
+      const mockUserStr = localStorage.getItem('mockUser');
+      if (mockUserStr) {
+        const mockUser = JSON.parse(mockUserStr);
+        if (mockUser.email === email && mockUser.password === password) {
+          setUser(mockUser);
+          localStorage.setItem('mockSessionActive', 'true');
+          return;
+        }
+      }
+      throw error;
+    }
     
     if (data.user) {
       setUser({
@@ -85,12 +118,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     if (error) {
       console.warn("Supabase auth failed (likely rate limit). Using mock session for local testing.");
-      setUser({
+      const mockUser = {
         id: 'mock-local-user',
         username,
         role,
         email,
-      });
+      };
+      setUser(mockUser);
+      localStorage.setItem('mockUser', JSON.stringify({ ...mockUser, password }));
+      localStorage.setItem('mockSessionActive', 'true');
       return;
     }
 
@@ -105,6 +141,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const logout = async () => {
+    localStorage.removeItem('mockSessionActive');
     await supabase.auth.signOut();
     setUser(null);
   };

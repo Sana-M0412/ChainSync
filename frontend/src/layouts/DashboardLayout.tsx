@@ -68,7 +68,7 @@ export const DashboardLayout: React.FC<{ children: React.ReactNode }> = ({ child
       {/* Sidebar - Desktop */}
       <aside className="hidden lg:flex flex-col w-64 bg-white border-r border-slate-200 p-6 fixed h-full z-20">
         <div className="flex items-center gap-2 mb-10 px-2 transition-transform hover:scale-105 duration-300">
-          <img src="/logo-full.svg" alt="ChainSync Logo" className="h-10 w-auto" />
+          <img src="/logo-full-flat.svg" alt="ChainSync Logo" className="h-10 w-auto" />
         </div>
 
         <nav className="flex-1 space-y-2">
@@ -102,7 +102,7 @@ export const DashboardLayout: React.FC<{ children: React.ReactNode }> = ({ child
         {/* Top Nav - Mobile */}
         <header className="lg:hidden bg-white border-bottom border-slate-200 p-4 sticky top-0 z-30 flex items-center justify-between">
           <div className="flex items-center gap-2">
-             <img src="/logo-full.svg" alt="ChainSync Logo" className="h-8 w-auto" />
+             <img src="/logo-full-flat.svg" alt="ChainSync Logo" className="h-8 w-auto" />
           </div>
           <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="p-2 text-slate-600">
              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -128,7 +128,7 @@ export const DashboardLayout: React.FC<{ children: React.ReactNode }> = ({ child
                 className="fixed inset-y-0 left-0 w-64 bg-white z-50 p-6 flex flex-col shadow-2xl lg:hidden"
               >
                 <div className="flex items-center gap-2 mb-10 px-2">
-                  <img src="/logo-full.svg" alt="ChainSync Logo" className="h-10 w-auto" />
+                  <img src="/logo-full-flat.svg" alt="ChainSync Logo" className="h-10 w-auto" />
                 </div>
                 <nav className="flex-1 space-y-2">
                   {filteredItems.map(item => (
